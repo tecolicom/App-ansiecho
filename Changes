@@ -2,6 +2,15 @@ Revision history for Perl script App-ansiecho
 
 {{$NEXT}}
 
+1.11 2026-12-11T11:39:27Z
+
+    - fix -uNAME, which ignored NAME and took the next argument
+    - the result of -f is not interpreted as escapes again
+    - --help exits with status 0
+    - tests use Command::Run in place of Command::Runner, which
+      requires perl 5.24 since v1.0.0
+    - fix document and usage
+
 1.10 2025-02-27T07:38:34Z
 
     - introduce -u/-U and -x options
