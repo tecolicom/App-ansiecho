@@ -1,4 +1,4 @@
-[![Actions Status](https://github.com/tecolicom/App-ansiecho/workflows/test/badge.svg)](https://github.com/tecolicom/App-ansiecho/actions) [![MetaCPAN Release](https://badge.fury.io/pl/App-ansiecho.svg)](https://metacpan.org/release/App-ansiecho)
+[![Actions Status](https://github.com/tecolicom/App-ansiecho/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/tecolicom/App-ansiecho/actions?workflow=test) [![MetaCPAN Release](https://badge.fury.io/pl/App-ansiecho.svg)](https://metacpan.org/release/App-ansiecho)
 # NAME
 
 ansiecho - Colored echo command using ANSI terminal sequence

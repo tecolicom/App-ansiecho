@@ -13,5 +13,5 @@ on configure => sub {
 
 on test => sub {
     requires 'Test::More', '0.98';
-    requires 'Command::Runner';
+    requires 'Command::Run', '1.06';
 };

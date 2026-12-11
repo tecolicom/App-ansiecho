@@ -64,14 +64,10 @@ for my $fg ('RGBCMYKW' =~ /./g) {
 }
 
 # error
-{ local $@;
-  like(do { ansiecho(qw(-c)); $@ }, qr/Not enough/, '-c (error)'); }
-{ local $@;
-  like(do { ansiecho(qw(-f)); $@ }, qr/Not enough/, '-f (error)'); }
-{ local $@;
-  like(do { ansiecho(qw(-f %s)); $@ }, qr/Not enough/, '-f %s (error)'); }
-{ local $@;
-  like(do { ansiecho(qw(-f %s%s a)); $@ }, qr/Not enough/, '-f %s%s a (error)'); }
+like(ansiecho(qw(-c))->{stderr}, qr/Not enough/, '-c (error)');
+like(ansiecho(qw(-f))->{stderr}, qr/Not enough/, '-f (error)');
+like(ansiecho(qw(-f %s))->{stderr}, qr/Not enough/, '-f %s (error)');
+like(ansiecho(qw(-f %s%s a))->{stderr}, qr/Not enough/, '-f %s%s a (error)');
 
 # -c
 test(qw(-c R RED),    R("RED")."\n");
