@@ -191,9 +191,8 @@ sub retrieve {
 	#
 	# -u : Unicode Name
 	#
-	if ($arg =~ /^-u(.+)?$/) {
-	    my $opt = $1;
-	    my $name = $2 // shift(@$in) // die "Not enough argument.\n";
+	elsif ($arg =~ /^-u(.+)?$/) {
+	    my $name = $1 // shift(@$in) // die "Not enough argument.\n";
 	    $arg = uniname($name);
 	}
 	#

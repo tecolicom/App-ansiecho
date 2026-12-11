@@ -271,4 +271,12 @@ test(qw(-xu zwj -U man woman girl boy),
      "👨‍👩‍👧‍👦" . "\n"
     );
 
+# -u with the name in the same argument
+test(qw(-uHYPHEN-MINUS x), "- x\n");
+test(qw(-u2D x), "- x\n");
+
+# the result of -f is not unescaped again
+test(q(-f), q([%s]), q(a\\\\tb), "[a\\tb]\n");
+test(q(-f), q([%s]), q(a\\tb), "[a\tb]\n");
+
 done_testing;
