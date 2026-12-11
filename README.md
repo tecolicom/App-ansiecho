@@ -47,7 +47,7 @@ Example:
              ┗combine┛ ┗unicode━━━━━━━━━━━━┛
 
 <div>
-    <p><img width="750" src="https://raw.githubusercontent.com/kaz-utashiro/App-ansiecho/main/images/synopsis.png">
+    <p><img width="750" src="https://raw.githubusercontent.com/tecolicom/App-ansiecho/main/images/synopsis.png">
 </div>
 
 # VERSION
@@ -58,25 +58,26 @@ Version 1.10
 
 ## ECHO
 
-**ansiecho** print arguments with ANSI terminal escape sequence
+**ansiecho** prints arguments with ANSI terminal escape sequence
 according to a given color and format specification.
 
-In a simple case, **ansiecho** behave exactly same as [echo](https://metacpan.org/pod/echo) command.
+In a simple case, **ansiecho** behaves exactly the same as the
+[echo(1)](http://man.he.net/man1/echo) command.
 
     ansiecho a b c
 
-Like [echo](https://metacpan.org/pod/echo) command, option `-n` disables to print newline at the
-end.  Option `-j` (or `--join`) removes white space between
+Like the [echo(1)](http://man.he.net/man1/echo) command, option `-n` disables to print newline
+at the end.  Option `-j` (or `--join`) removes white space between
 arguments.
 
 Arguments can include backslash escaped characters, such as `\n` for
-a new line.  There is an bash-echo-compatible `-e` option, but it is
+a new line.  There is a bash-echo-compatible `-e` option, but it is
 enabled by default.  You can include control and named Unicode
 characters using this.
 
     ansiecho '\t\N{ALARM CLOCK}\a'
 
-See ["STRING LITERAL"](#string-literal) section for detail.
+See the ["STRING LITERAL"](#string-literal) section for detail.
 
 ## COLOR and EFFECT
 
@@ -96,7 +97,7 @@ Foreground and background color is specified in the form of
 Color can be described by 8+8 standard colors, 24 gray scales, 6x6x6
 216 colors, RGB values or color names, with special effects such as I
 (Italic), D (Double-struck; Bold), S (Stand-out; Reverse Video) and
-such.  More information is described in ["COLOR SPEC"](#color-spec) section.
+such.  More information is described in the ["COLOR SPEC"](#color-spec) section.
 
 ## FORMAT
 
@@ -137,7 +138,7 @@ precision arguments.
 
 ## ANSI SEQUENCE
 
-To get desired ANSI sequence, use `-s` option.  Next example produce
+To get desired ANSI sequence, use `-s` option.  Next example produces
 ANSI terminal sequence to indicate `deeppink` color on `lightyellow`
 background.
 
@@ -164,7 +165,7 @@ Or you can set array variable.
 Then use this variable like:
 
     echo "${C} Cyan     ${ZE}"
-    echo "${M} Mafenata ${ZE}"
+    echo "${M} Magenta  ${ZE}"
     echo "${Y} Yellow   ${ZE}"
 
     reset=${color[0]}
@@ -271,7 +272,7 @@ Then use this variable like:
     arguments until option `-E` found.
 
     Next command prints only a word `Yellow` in yellow, but second one
-    print `Yellow`, `Brick`, and `Road` in yellow.
+    prints `Yellow`, `Brick`, and `Road` in yellow.
 
         ansiecho Follow the -cYS Yellow Brick Road
 
@@ -322,8 +323,8 @@ Then use this variable like:
 - **-i** _spec_
 - **-a** _spec_
 
-    Add raw ANSI sequence given by _spec_.  Option `-i` insert the
-    sequence before the next argument, while `-a` append to the final
+    Add raw ANSI sequence given by _spec_.  Option `-i` inserts the
+    sequence before the next argument, while `-a` appends it to the final
     argument.
 
     Next two commands are equivalent.
@@ -334,7 +335,7 @@ Then use this variable like:
 
     Color spec `ZE` produces RESET and ERASE LINE sequence.
 
-    Because `-i` and `-a` does not produce RESET sequence, you can use
+    Because `-i` and `-a` do not produce RESET sequence, you can use
     them to accumulate the effects.
 
         ansiecho -i R R -i U RU -i I RUI -i S RUIS -i F RUISF -a Z
@@ -445,7 +446,7 @@ From CPAN archive:
 
 From GIT repository:
 
-    cpanm https://github.com/kaz-utashiro/App-ansiecho.git
+    cpanm https://github.com/tecolicom/App-ansiecho.git
 
 # SEE ALSO
 

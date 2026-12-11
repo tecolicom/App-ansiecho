@@ -59,7 +59,7 @@ Example:
 
 =begin html
 
-<p><img width="750" src="https://raw.githubusercontent.com/kaz-utashiro/App-ansiecho/main/images/synopsis.png">
+<p><img width="750" src="https://raw.githubusercontent.com/tecolicom/App-ansiecho/main/images/synopsis.png">
 
 =end html
 
@@ -71,25 +71,26 @@ Version 1.10
 
 =head2 ECHO
 
-B<ansiecho> print arguments with ANSI terminal escape sequence
+B<ansiecho> prints arguments with ANSI terminal escape sequence
 according to a given color and format specification.
 
-In a simple case, B<ansiecho> behave exactly same as L<echo> command.
+In a simple case, B<ansiecho> behaves exactly the same as the
+L<echo(1)> command.
 
     ansiecho a b c
 
-Like L<echo> command, option C<-n> disables to print newline at the
-end.  Option C<-j> (or C<--join>) removes white space between
+Like the L<echo(1)> command, option C<-n> disables to print newline
+at the end.  Option C<-j> (or C<--join>) removes white space between
 arguments.
 
 Arguments can include backslash escaped characters, such as C<\n> for
-a new line.  There is an bash-echo-compatible C<-e> option, but it is
+a new line.  There is a bash-echo-compatible C<-e> option, but it is
 enabled by default.  You can include control and named Unicode
 characters using this.
 
     ansiecho '\t\N{ALARM CLOCK}\a'
 
-See L<STRING LITERAL> section for detail.
+See the L</STRING LITERAL> section for detail.
 
 =head2 COLOR and EFFECT
 
@@ -109,7 +110,7 @@ C<fore/back>.
 Color can be described by 8+8 standard colors, 24 gray scales, 6x6x6
 216 colors, RGB values or color names, with special effects such as I
 (Italic), D (Double-struck; Bold), S (Stand-out; Reverse Video) and
-such.  More information is described in L<COLOR SPEC> section.
+such.  More information is described in the L</COLOR SPEC> section.
 
 =head2 FORMAT
 
@@ -150,7 +151,7 @@ precision arguments.
 
 =head2 ANSI SEQUENCE
 
-To get desired ANSI sequence, use C<-s> option.  Next example produce
+To get desired ANSI sequence, use C<-s> option.  Next example produces
 ANSI terminal sequence to indicate C<deeppink> color on C<lightyellow>
 background.
 
@@ -177,7 +178,7 @@ Or you can set array variable.
 Then use this variable like:
 
     echo "${C} Cyan     ${ZE}"
-    echo "${M} Mafenata ${ZE}"
+    echo "${M} Magenta  ${ZE}"
     echo "${Y} Yellow   ${ZE}"
 
     reset=${color[0]}
@@ -291,7 +292,7 @@ Option C<-C> set permanent color which is applied to all following
 arguments until option C<-E> found.
 
 Next command prints only a word C<Yellow> in yellow, but second one
-print C<Yellow>, C<Brick>, and C<Road> in yellow.
+prints C<Yellow>, C<Brick>, and C<Road> in yellow.
 
     ansiecho Follow the -cYS Yellow Brick Road
 
@@ -343,8 +344,8 @@ Terminates C<-S>, C<-C>, C<-U> and C<-F> effects.
 
 =item B<-a> I<spec>
 
-Add raw ANSI sequence given by I<spec>.  Option C<-i> insert the
-sequence before the next argument, while C<-a> append to the final
+Add raw ANSI sequence given by I<spec>.  Option C<-i> inserts the
+sequence before the next argument, while C<-a> appends it to the final
 argument.
 
 Next two commands are equivalent.
@@ -355,7 +356,7 @@ Next two commands are equivalent.
 
 Color spec C<ZE> produces RESET and ERASE LINE sequence.
 
-Because C<-i> and C<-a> does not produce RESET sequence, you can use
+Because C<-i> and C<-a> do not produce RESET sequence, you can use
 them to accumulate the effects.
 
     ansiecho -i R R -i U RU -i I RUI -i S RUIS -i F RUISF -a Z
@@ -468,7 +469,7 @@ From CPAN archive:
 
 From GIT repository:
 
-    cpanm https://github.com/kaz-utashiro/App-ansiecho.git
+    cpanm https://github.com/tecolicom/App-ansiecho.git
 
 =head1 SEE ALSO
 
