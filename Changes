@@ -2,6 +2,12 @@ Revision history for Perl script App-ansiecho
 
 {{$NEXT}}
 
+1.12 2026-12-20T04:55:06Z
+
+    - The tests of -a ZE pass with Term::ANSIColor::Concise 3.09,
+      which puts the erase line after the reset only for a color
+      with background
+
 1.11 2026-12-11T11:39:27Z
 
     - fix -uNAME, which ignored NAME and took the next argument
