@@ -176,23 +176,27 @@ test(qw(-f -f %%%ds 5 -c R abc),
 
 # -i, -a
 
+# -a ZE gives the reset and the erase line as they are, while
+# ansi_color gives the erase line only for a background since
+# Term::ANSIColor::Concise 3.09: the expected text is made of the codes
+
 test(qw(-i R RED -a ZE),
-   R("RED")."\n");
+   ansi_code("R")."RED".ansi_code("ZE")."\n");
 
 test(qw(-i R RED -a ZE -i G GREEN -a ZE),
    sprintf("%s %s\n",
-	   R("RED"),
-	   G("GREEN")));
+	   ansi_code("R")."RED".ansi_code("ZE"),
+	   ansi_code("G")."GREEN".ansi_code("ZE")));
 
 test(qw(-i R RED -i G GREEN -a ZE),
    sprintf("%s %s\n",
 	   ansi_code("R")."RED",
-	   G("GREEN")));
+	   ansi_code("G")."GREEN".ansi_code("ZE")));
 
 test(qw(-i R RED -i G GREEN -a ZE),
    sprintf("%s %s\n",
 	   ansi_code("R")."RED",
-	   G("GREEN")));
+	   ansi_code("G")."GREEN".ansi_code("ZE")));
 
 test(qw(-i R R -i U RU -i I RUI -i S RUIS -i F RUISF -a Z),
    join(' ',
